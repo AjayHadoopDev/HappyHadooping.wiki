@@ -37,29 +37,28 @@ org.apache.spark.sql.DataFrame
 
 Ex1 :
 */
-`**val df = Seq((“Android 1.6”, Donut),**`
-`**(“Android 2.1”, Eclair),(“Android 2.2”, froyo).toDF(“Release”, “Name”)**`
+val df = Seq((“Android 1.6”, Donut),
+(“Android 2.1”, Eclair),(“Android 2.2”, froyo).toDF(“Release”, “Name”)
 
 
-`**df.show()**`
+df.show()
 
-`**//prints data in tablur datamodes.**`
+//prints data in tablur data models.
 
 
-`**val df = Seq("hare rama hare rama").toDF("text")**`
+val df = Seq("hare rama hare rama").toDF("text")
+//df: org.apache.spark.sql.DataFrame = [text: string]
 
-`**//df: org.apache.spark.sql.DataFrame = [text: string]**`
+//Ex2 :
 
-`**//Ex2 :**`
+val rddex = sc.parallelize(Seq((“Android 1.6”, Donut),
+(“Android 2.1”, Eclair),(“Android 2.2”, froyo)))
 
-`**val rddex = sc.parallelize(Seq((“Android 1.6”, Donut),**`
-`**(“Android 2.1”, Eclair),(“Android 2.2”, froyo)))**`
+val df_from_rddex = rddex.map({case Row(Release:string,name:string) =>temp(release,name)}.toDF()
 
-`**val df_from_rddex = rddex.map({case Row(Release:string,name:string) =>temp(release,name)}.toDF()**`
+//Ex3 :
 
-`**//Ex3 :**`
-
-`**val releases = List(1.6,2.1,2.2,2.3,3.0.4.0)**`
-`**val Rdd_releases = sc.parallelize(releases)**`
-`**val Rdd_releases_to_DF = Rdd_releases.toDF**`
-`**Rdd_releases_to_DF.show**`
+val releases = List(1.6,2.1,2.2,2.3,3.0.4.0)
+val Rdd_releases = sc.parallelize(releases)
+val Rdd_releases_to_DF = Rdd_releases.toDF
+Rdd_releases_to_DF`.show
