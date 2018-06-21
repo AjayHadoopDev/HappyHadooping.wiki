@@ -49,3 +49,17 @@ df.show()
 val df = Seq("hare rama hare rama").toDF("text")
 
 //df: org.apache.spark.sql.DataFrame = [text: string]
+
+//Ex2 :
+
+val rddex = sc.parallelize(Seq((“Android 1.6”, Donut),
+(“Android 2.1”, Eclair),(“Android 2.2”, froyo)))
+
+val df_from_rddex = rddex.map({case Row(Release:string,name:string) =>temp(release,name)}.toDF()
+
+//Ex3 :
+
+val releases = List(1.6,2.1,2.2,2.3,3.0.4.0)
+val Rdd_releases = sc.parallelize(releases)
+val Rdd_releases_to_DF = Rdd_releases.toDF
+Rdd_releases_to_DF.show
