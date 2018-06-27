@@ -45,17 +45,23 @@ we can use following arguments to retrieve information about a parquet file.
 		use insert into table table_name_parquet select * from temp_table.
 ## Example : 
 
-**Step 1 :                 **
-                create table new_parquet_create(id int,name string) stored as parquet
-**Step 2: **
-                 create table temp_table(id int,name string)                       
-                 row format delimited           
-                 fields terminated by ','         
-                  stored as textfile
-**Step 3 : **
-                  load data inpath '/user/cloudera/file1.csv' into table temp_table
-**Step 4 :
-                   insert into table new_parquet_create select * from temp_table
+**Step 1:**
+               create table new_parquet_create(id int,name string) stored as parquet
+
+**Step 2:**
+                `create table temp_table(id int,name string)`
+              
+                row format delimited
+
+                fields terminated by ','
+
+                stored as textfile `
+
+**Step 3:**
+                  `load data inpath '/user/cloudera/file1.csv' into table temp_table`
+
+**Step 4:**
+                   `insert into table new_parquet_create select * from temp_table`
 
 
 	
