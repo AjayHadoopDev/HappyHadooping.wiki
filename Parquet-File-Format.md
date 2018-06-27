@@ -63,8 +63,19 @@ we can use following arguments to retrieve information about a parquet file.
 **Step 4:**
                    `insert into table new_parquet_create select * from temp_table`
 
+## Using Hive External Tables :
+`create external table hive_parquet_create_ext(id int,name string)`
 
-	
+`row format serde 'parquet.hive.serde.ParquetHiveSerDe'`
+
+`stored as`
+
+`inputformat "parquet.hive.DeprecatedParquetInputFormat"`
+
+`outputformat "parquet.hive.DeprecatedParquetOutputFormat"`
+
+`LOCATION '/user/cloudera/Ajay/parquet`
+
 
 
 
