@@ -30,7 +30,33 @@ we can use following arguments to retrieve information about a parquet file.
 * **parquet-tools schema:** Print the Parquet schema
 * **parquet-tools dump:** Print all data and metadata
 * **parquet-tools meta:** Print the file footer metadata, including key-value properties (like Avro schema), 
-    compression ratios, encodings, compression used, and row group information.
+    compression ratios, encoding, compression used, and row group information.
+
+# Hive : 
+
+        **To create a parquet file in hive :**
+	hive version 0.13 onwards have built-in serde to work with parquets files. 
+	for previous version of hive 0.13 we have to use hive-parquet serde to read and write parquet files.
+		
+`	  * create table table_name_parquet(col1 int,col2 string) stored as parquet.`
+
+		we can not able to load text data directly to hive parquet tables.
+		alternate create temp table in hive and load the data in it.
+		use insert into table table_name_parquet select * from temp_table.
+## Example : 
+
+**Step 1 :                 **
+                create table new_parquet_create(id int,name string) stored as parquet
+**Step 2: **
+                 create table temp_table(id int,name string)                       
+                 row format delimited           
+                 fields terminated by ','         
+                  stored as textfile
+**Step 3 : **
+                  load data inpath '/user/cloudera/file1.csv' into table temp_table
+**Step 4 :
+                   insert into table new_parquet_create select * from temp_table
+
 
 	
 
