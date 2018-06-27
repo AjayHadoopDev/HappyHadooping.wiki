@@ -124,6 +124,11 @@ _Note :if any exceptions like illegal arguments, column not found_
 
 ### To Read and write data Parquet files:
 
+_we can specify the compression using _
+_SET parquet.compression = gzip;( allowed values are : snappy,gzip, uncompressed)_
+
+
+
 		data = LOAD '/user/cloudera/prod/prod_info.parquet'
 		USING parquet.pig.ParquetLoader AS (Prodid:int,prod_name:chararray,price:double);
 
@@ -132,6 +137,15 @@ _Note :if any exceptions like illegal arguments, column not found_
 		highpriced_list = foreach high_priced generate prod_name,price;
 		
 		store highpriced_list into '/user/cloudera/op_files' USING parquet.pig.ParquetStore;`
+
+# SQOOP to create Parquet files
+## Importing the data from Production databases to HDFS in parquet file format
+sqoop import parameter --as-parquetfile	Imports data to Parquet File in hdfs.
+
+              ` sqoop import --connect jdbc:mysql://198.161.8.1/prod --table prodinfo -m 1 \`
+
+               `--target-dir '/user/cloudera/parq_files' --as-parquetfile --username user1 -P`
+
 
 
 
