@@ -16,6 +16,27 @@ The algorithm used in parquet file format is "record-shredding and assembly algo
 1. 	To fetch specific columns as a result, no need to read entire row
 1. 	Parquet format supports schema evolution.  according to change in the data we can modify the schema.
 
+
+![](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2013/10/ORCFile.png)
+
+(img source: hortonworks.com)
+
+# Configurable properties:
+**parquet.block.size = 128 MB**
+_The size in bytes of a block (row_
+_group)._
+
+**parquet.page.size = 1MB**
+_The size in bytes of a page._
+
+**parquet.dictionary.page.size = 1MB**
+The maximum allowed size in bytes of a dictionary before falling back to plain encoding for a page.
+
+**parquet.enable.dictionary = true**
+_Whether to use dictionary encoding._
+
+**parquet.compression =  UNCOMPRESSED**
+
 users have flexibility choose the Compression method. 
 for example in Hive :
                      **set parquet.compression=GZIP;** (Allowed compressions are snappy/Gzip/uncompressed
