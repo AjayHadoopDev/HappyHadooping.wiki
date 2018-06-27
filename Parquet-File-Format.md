@@ -76,6 +76,46 @@ we can use following arguments to retrieve information about a parquet file.
 
 `LOCATION '/user/cloudera/Ajay/parquet`
 
+Step 1: 
+
+hive tables with Partitions:
+
+		create table parq_partition(id int,name string,city string)
+
+		partitioned by (city string)
+
+		stored as parquet;
+
+
+Step 2:
+create temp table  and load the data:
+
+		create table temp_table(id int,name string,city string)
+
+
+		row format delimited
+
+
+		fields terminated by ','
+
+
+		stored as textfile 
+
+
+		load data inpath '/user/cloudera/file1.csv' into table temp_table
+
+
+Step 3:
+
+		Enable dynamic Partition
+
+		set hive.exec.dynamic.partition=true;
+
+		set hive.exec.dynamic.partition.mode=nonstrict
+	
+		
+		insert overwrite table parq_partition partition(city) select * from temp_table
+
 
 
 
