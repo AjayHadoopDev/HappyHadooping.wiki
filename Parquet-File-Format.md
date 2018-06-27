@@ -116,6 +116,25 @@ Step 3:
 		
 		insert overwrite table parq_partition partition(city) select * from temp_table
 
+_Note :if any exceptions like illegal arguments, column not found_
+       _then enable hive.optimize.index.filter to false._
+
+
+# Using Pig to create and Read Parquet files:
+
+### To Read and write data Parquet files:
+
+		data = LOAD '/user/cloudera/prod/prod_info.parquet'
+		USING parquet.pig.ParquetLoader AS (Prodid:int,prod_name:chararray,price:double);
+
+		high_priced = filter data by price > 45000.00;
+
+		highpriced_list = foreach high_priced generate prod_name,price;
+		
+		store highpriced_list into '/user/cloudera/op_files' USING parquet.pig.ParquetStore;`
+
+
+
 
 
 
