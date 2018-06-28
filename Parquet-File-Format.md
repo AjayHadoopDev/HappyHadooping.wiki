@@ -73,7 +73,7 @@ using spark to read parquet files:
 
 	newid_list.show()`
 
-Reading and writing Parquet file from the file system:
+# Reading and writing Parquet file from the file system:
 
 If You are using  Spark to read and write the parquet data use dataframes instead of RDDs.
 RDD's Does not require any schema, but parquet files needs schema.
@@ -81,23 +81,23 @@ use dataframes to Read and write parquet files instead of RDD's.
 
 we can also use Spark SQL to read and write parquet files.
 
-val prod_info_df = spark.read.json("/user/cloudera/prod_data/prodinfo.json")
+`val prod_info_df = spark.read.json("/user/cloudera/prod_data/prodinfo.json")`
 
-//to write JSON data as a parquet format
+`//to write JSON data as a parquet format`
 
-spark.read.parquet("/user/cloudera/prod_dataprodinfo.parquet")
-
-
-//To read a parquet file to dataframe
-
-val parque_DF = spark.read.parquet("/user/cloudera/prod_dataprodinfo.parquet")
+`spark.read.parquet("/user/cloudera/prod_dataprodinfo.parquet")`
 
 
-// Parquet files allow to create temp tables and Querying through SQL
+`//To read a parquet file to dataframe`
 
-parque_DF.createOrReplaceTempView("prod_dataprodinfo")
+`val parque_DF = spark.read.parquet("/user/cloudera/prod_dataprodinfo.parquet")`
 
-val highpriced = spark.sql("Select * from prod_dataprodinfo where price > 35000.0").show()
+
+`// Parquet files allow to create temp tables and Querying through SQL`
+
+`parque_DF.createOrReplaceTempView("prod_dataprodinfo")`
+
+`val highpriced = spark.sql("Select * from prod_dataprodinfo where price > 35000.0").show()`
 
 
 
