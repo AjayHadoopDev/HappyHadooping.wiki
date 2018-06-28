@@ -53,6 +53,34 @@ we can use following arguments to retrieve information about a parquet file.
 * **parquet-tools meta:** Print the file footer metadata, including key-value properties (like Avro schema), 
     compression ratios, encoding, compression used, and row group information.
 
+# Using Spark to Read and Write Parquet files:
+
+using spark to read parquet files:
+
+**Reading static collection elements and converting as parquet format**
+
+	val ids = Array(1 to 50)
+
+	val ids_rdd = sc.parrellelize(ids)
+
+	val ids_rdd_df=ids_rdd.toDF()
+
+	ids_rdd_df.write("/user/cloudera/ids.parquet") //writing the data to a parquet file
+
+        //ids_rdd_df.write.mode("overwrite").parquet("/cloudera/ids.parquet")
+
+	newid_list = sqlcontext.read.parquet("/user/cloudera/ids.parquet") //Reading data from a parquet file
+
+	newid_list.show()`
+
+
+
+
+
+
+
+
+
 # Hive : 
 
         **To create a parquet file in hive :**
