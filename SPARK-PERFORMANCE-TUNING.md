@@ -1,4 +1,3 @@
-
 JAI SRIMANNARAYANA
 Spark Performance Tuning:
 1.	Application Level changes :
@@ -14,10 +13,10 @@ We can collect the data to cache and we can able to process the data.
 The issue is when we collect the data using collect () from RDD, the entire data is copied through driver to master node. When the dataset is huge and unable to fit into memory it will through memory Exception.
 Collect () will create big array which is more than heap size,
        Exception: java. lang. OutOfMemoryError
-•	Increase the driver memory for the application using the Explicit parameter
+⦁	Increase the driver memory for the application using the Explicit parameter
 --conf spark.driver.maxResultSize= (size in Mbs/Gigs)
-•	If the Purpose of collect is to assign the data to executors, then use count instead of collect.
-•	If you want Return or access the data from spark RDD use sample and taksapmle.
+⦁	If the Purpose of collect is to assign the data to executors, then use count instead of collect.
+⦁	If you want Return or access the data from spark RDD use sample and taksapmle.
 Sample:
 To Retrieve sample data from Spark RDD
 Rdd_data = sc.textFile("Usersdata")
@@ -97,9 +96,9 @@ reduceByKey { case (a, b) => a + b }.foreach { println }
 tasksdone.reduceByKey { case (a, b) => a + b }.foreach { println }
 combineByKey :
 We use combineByKey in two different scenarios:
-•	when we are working on dataset of (k,v) pairs, expecting a new value return type for example if you are performing the computation of integer values and expecting a result in string then use combineByKey.
+⦁	when we are working on dataset of (k,v) pairs, expecting a new value return type for example if you are performing the computation of integer values and expecting a result in string then use combineByKey.
 (ajay,2) (ajay,3) value of type int and Expecting a result as (ajay, five) use combinebyKey.
-•	when we have same key with multiple values exist in different partitions, it will take each key unique and combine all the values. 
+⦁	when we have same key with multiple values exist in different partitions, it will take each key unique and combine all the values. 
 combineByKey performs three functions
 createCombiner, mergeValues, mergeCombiner
 
